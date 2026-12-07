@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Конструктор визиток</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="page">
+        <main class="workspace">
+            <form class="panel form" id="card-form" novalidate>
+                <h1 class="form__title">Конструктор визиток</h1>
+
+                <section class="field">
+                    <label class="field__label" for="org">Наименование организации</label>
+                    <input class="input" id="org" name="org" type="text" value="ООО «Ориентир»" autocomplete="organization">
+                </section>
+
+                <section class="field">
+                    <label class="field__label" for="fio">Фамилия, имя, отчество</label>
+                    <input class="input" id="fio" name="fio" type="text" value="Фёдоров Иван Семенович" autocomplete="name">
+
+                    <div class="style-row">
+                        <div class="segmented" data-target="name" data-type="align" role="group" aria-label="Выравнивание ФИО">
+                            <button type="button" class="segmented__btn" data-align="left" aria-pressed="false" aria-label="По левому краю" title="По левому краю">
+                                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 9h9M3 13h14M3 17h9"/></svg>
+                            </button>
+                            <button type="button" class="segmented__btn is-active" data-align="center" aria-pressed="true" aria-label="По центру" title="По центру">
+                                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M5.5 9h9M3 13h14M5.5 17h9"/></svg>
+                            </button>
+                            <button type="button" class="segmented__btn" data-align="right" aria-pressed="false" aria-label="По правому краю" title="По правому краю">
+                                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M8 9h9M3 13h14M8 17h9"/></svg>
+                            </button>
+                        </div>
+
+                        <div class="segmented" data-target="name" data-type="size" role="group" aria-label="Размер ФИО">
+                            <button type="button" class="segmented__btn" data-size="24">24px</button>
+                            <button type="button" class="segmented__btn is-active" data-size="26">26px</button>
+                            <button type="button" class="segmented__btn" data-size="28">28px</button>
+                        </div>
+                    </div>
+
+                    <div class="swatches" data-target="name" data-type="color" role="group" aria-label="Цвет ФИО">
+                        <button type="button" class="swatch is-active" style="--swatch:#111111" data-color="#111111" aria-label="Чёрный" aria-pressed="true"></button>
+                        <button type="button" class="swatch" style="--swatch:#4a90e2" data-color="#4a90e2" aria-label="Синий" aria-pressed="false"></button>
+                        <button type="button" class="swatch" style="--swatch:#e74c3c" data-color="#e74c3c" aria-label="Красный" aria-pressed="false"></button>
+                        <button type="button" class="swatch" style="--swatch:#27ae60" data-color="#27ae60" aria-label="Зелёный" aria-pressed="false"></button>
+                        <button type="button" class="swatch" style="--swatch:#f1c40f" data-color="#f1c40f" aria-label="Жёлтый" aria-pressed="false"></button>
+                        <button type="button" class="swatch" style="--swatch:#e91ecd" data-color="#e91ecd" aria-label="Пурпурный" aria-pressed="false"></button>
+                    </div>
+                </section>
+
+                <section class="field">
+                    <label class="field__label" for="position">Должность</label>
+                    <input class="input" id="position" name="position" type="text" value="Менеджер по развитию" autocomplete="organization-title">
+
+                    <div class="style-row">
+                        <div class="segmented" data-target="position" data-type="align" role="group" aria-label="Выравнивание должности">
+                            <button type="button" class="segmented__btn" data-align="left" aria-pressed="false" aria-label="По левому краю" title="По левому краю">
+                                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 9h9M3 13h14M3 17h9"/></svg>
+                            </button>
+                            <button type="button" class="segmented__btn is-active" data-align="center" aria-pressed="true" aria-label="По центру" title="По центру">
+                                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M5.5 9h9M3 13h14M5.5 17h9"/></svg>
+                            </button>
+                            <button type="button" class="segmented__btn" data-align="right" aria-pressed="false" aria-label="По правому краю" title="По правому краю">
+                                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M8 9h9M3 13h14M8 17h9"/></svg>
+                            </button>
+                        </div>
+
+                        <div class="segmented" data-target="position" data-type="size" role="group" aria-label="Размер должности">
+                            <button type="button" class="segmented__btn" data-size="14">14px</button>
+                            <button type="button" class="segmented__btn is-active" data-size="16">16px</button>
+                            <button type="button" class="segmented__btn" data-size="18">18px</button>
+                        </div>
+                    </div>
+
+                    <div class="swatches" data-target="position" data-type="color" role="group" aria-label="Цвет должности">
+                        <button type="button" class="swatch is-active" style="--swatch:#111111" data-color="#111111" aria-label="Чёрный" aria-pressed="true"></button>
+                        <button type="button" class="swatch" style="--swatch:#333333" data-color="#333333" aria-label="Тёмно-серый" aria-pressed="false"></button>
+                        <button type="button" class="swatch" style="--swatch:#666666" data-color="#666666" aria-label="Серый" aria-pressed="false"></button>
+                        <button type="button" class="swatch" style="--swatch:#999999" data-color="#999999" aria-label="Светло-серый" aria-pressed="false"></button>
+                        <button type="button" class="swatch" style="--swatch:#c4c4c4" data-color="#c4c4c4" aria-label="Очень светлый" aria-pressed="false"></button>
+                        <button type="button" class="swatch" style="--swatch:#e6e6e6" data-color="#e6e6e6" aria-label="Почти белый" aria-pressed="false"></button>
+                    </div>
+                </section>
+
+                <section class="field">
+                    <label class="field__label" for="phone-1">Телефон</label>
+                    <div class="phone-list" id="phone-list">
+                        <div class="phone-row">
+                            <input class="input" id="phone-1" name="phone" type="tel" value="8 (999) 123-45-67" autocomplete="tel">
+                            <button type="button" class="icon-btn remove-phone" aria-label="Удалить номер" hidden>
+                                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="button" class="add-phone" id="add-phone">
+                        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg>
+                        Добавить еще один телефон
+                    </button>
+                </section>
+
+                <section class="field">
+                    <label class="field__label" for="email">E-mail</label>
+                    <div class="inline">
+                        <input class="input" id="email" name="email" type="email" value="fedorov.is@orientir.org" autocomplete="email">
+                        <label class="check">
+                            <input type="checkbox" id="show-email" checked>
+                            <span class="check__box" aria-hidden="true"></span>
+                            <span class="check__label">Отображать</span>
+                        </label>
+                    </div>
+                </section>
+
+                <section class="field">
+                    <label class="field__label" for="address">Адрес</label>
+                    <div class="inline">
+                        <input class="input" id="address" name="address" type="text" value="Иркутск, Байкальская, 421, оф. 12" autocomplete="street-address">
+                        <label class="check">
+                            <input type="checkbox" id="show-address" checked>
+                            <span class="check__box" aria-hidden="true"></span>
+                            <span class="check__label">Отображать</span>
+                        </label>
+                    </div>
+                </section>
+
+                <button class="submit" type="submit">Применить</button>
+            </form>
+
+            <section class="preview" aria-label="Предпросмотр визитки">
+                <article class="card" aria-live="polite">
+                    <div class="card__empty" id="card-empty">
+                        <svg class="card__empty-icon" viewBox="0 0 48 48" aria-hidden="true">
+                            <rect x="6" y="10" width="36" height="28" rx="4"/>
+                            <path d="M6 18h36M14 26h12M14 31h8"/>
+                        </svg>
+                        <p>Предпросмотр</p>
+                        <span>Заполните форму и нажмите «Применить»</span>
+                    </div>
+
+                    <div class="card__body" id="card-body" hidden>
+                        <p class="card__org" id="card-org"></p>
+                        <h2 class="card__name" id="card-name"></h2>
+                        <p class="card__position" id="card-position"></p>
+
+                        <div class="card__contacts">
+                            <p class="card__phone" id="card-phone"></p>
+                            <p class="card__email" id="card-email"></p>
+                            <p class="card__address" id="card-address"></p>
+                        </div>
+                    </div>
+                </article>
+            </section>
+        </main>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
