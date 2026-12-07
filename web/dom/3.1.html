@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Календарь на текущий месяц</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+            background: #eef2f7;
+            color: #1f2937;
+        }
+
+        .page { padding: 24px; }
+
+        .calendar {
+            border-collapse: collapse;
+            background: #fff;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 12px 32px rgba(15, 23, 42, .14);
+        }
+
+        .calendar caption {
+            padding: 18px 16px 16px;
+            background: #1d4ed8;
+            color: #fff;
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: .02em;
+            caption-side: top;
+        }
+
+        .calendar th,
+        .calendar td {
+            width: 56px;
+            height: 52px;
+            padding: 0;
+            text-align: center;
+            vertical-align: middle;
+            border: 1px solid #e5e7eb;
+            font-size: 16px;
+        }
+
+        .calendar thead th {
+            background: #dbeafe;
+            color: #1e3a8a;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: .04em;
+        }
+
+        .calendar thead th.weekend { color: #b91c1c; }
+        .calendar tbody td.weekend { color: #b91c1c; background: #fef2f2; }
+
+        .calendar tbody td.today {
+            background: #1d4ed8;
+            color: #fff;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+    <main class="page">
+        <div id="app"></div>
+    </main>
+
+    <script>
+        const MONTHS = [
+            'Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь',
+            'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'
+        ];
+        const WEEKDAYS = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
+
+        const today = new Date();
+        const year = today.getFullYear();
+        const month = today.getMonth();
+
+        const table = document.createElement('table');
+        table.className = 'calendar';
+
+        const caption = table.createCaption();
+        caption.textContent = `${MONTHS[month]} ${year}`;
+
+        const thead = table.createTHead();
+        const headRow = thead.insertRow();
+        WEEKDAYS.forEach((name, index) => {
+            const th = document.createElement('th');
+            th.scope = 'col';
+            th.textContent = name;
+            if (index >= 5) th.classList.add('weekend');
+            headRow.appendChild(th);
+        });
+
+        const tbody = table.createTBody();
+        const firstWeekday = (new Date(year, month, 1).getDay() + 6) % 7;
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+        let row = tbody.insertRow();
+        for (let i = 0; i < firstWeekday; i++) row.insertCell();
+
+        for (let day = 1; day <= daysInMonth; day++) {
+            const cell = row.insertCell();
+            cell.textContent = day;
+
+            const weekday = (firstWeekday + day - 1) % 7;
+            if (weekday >= 5) cell.classList.add('weekend');
+            if (day === today.getDate()) cell.classList.add('today');
+
+            if (weekday === 6 && day !== daysInMonth) row = tbody.insertRow();
+        }
+
+        const lastWeekday = (firstWeekday + daysInMonth - 1) % 7;
+        for (let i = lastWeekday + 1; i < 7; i++) row.insertCell();
+
+        document.getElementById('app').append(table);
+    </script>
+</body>
+</html>

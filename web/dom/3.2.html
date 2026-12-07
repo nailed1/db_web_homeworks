@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Таблица умножения</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+            background: #eef2f7;
+            color: #1f2937;
+        }
+
+        .page { padding: 24px; }
+
+        .multiplication {
+            border-collapse: collapse;
+            background: #fff;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 12px 32px rgba(15, 23, 42, .14);
+        }
+
+        .multiplication caption {
+            padding: 18px 16px 16px;
+            background: #1d4ed8;
+            color: #fff;
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: .02em;
+            caption-side: top;
+        }
+
+        .multiplication th,
+        .multiplication td {
+            width: 52px;
+            height: 46px;
+            padding: 0;
+            text-align: center;
+            vertical-align: middle;
+            border: 1px solid #e5e7eb;
+            font-size: 15px;
+        }
+
+        .multiplication thead th,
+        .multiplication tbody th {
+            background: #dbeafe;
+            color: #1e3a8a;
+            font-weight: 600;
+        }
+
+        .multiplication thead th.corner {
+            background: #1e3a8a;
+        }
+
+        .multiplication tbody td {
+            transition: background .15s;
+        }
+
+        .multiplication tbody td:hover {
+            background: #eff6ff;
+        }
+    </style>
+</head>
+<body>
+    <main class="page">
+        <div id="app"></div>
+    </main>
+
+    <script>
+        const table = document.createElement('table');
+        table.className = 'multiplication';
+
+        const caption = table.createCaption();
+        caption.textContent = 'Таблица умножения';
+
+        const thead = table.createTHead();
+        const headRow = thead.insertRow();
+
+        const corner = document.createElement('th');
+        corner.className = 'corner';
+        headRow.appendChild(corner);
+
+        for (let i = 1; i <= 10; i++) {
+            const th = document.createElement('th');
+            th.scope = 'col';
+            th.textContent = i;
+            headRow.appendChild(th);
+        }
+
+        const tbody = table.createTBody();
+        for (let i = 1; i <= 10; i++) {
+            const row = tbody.insertRow();
+
+            const rowHeader = document.createElement('th');
+            rowHeader.scope = 'row';
+            rowHeader.textContent = i;
+            row.appendChild(rowHeader);
+
+            for (let j = 1; j <= 10; j++) {
+                row.insertCell().textContent = i * j;
+            }
+        }
+
+        document.getElementById('app').append(table);
+    </script>
+</body>
+</html>
