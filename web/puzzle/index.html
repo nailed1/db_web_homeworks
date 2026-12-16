@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Пазл</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="workspace">
+        <section class="pool" id="pool" aria-label="Фрагменты картинки"></section>
+
+        <section class="board-panel" aria-label="Игровое поле">
+            <div class="board-area">
+                <div class="board-bar">
+                    <span class="progress" id="progress">Собрано: 0 из 54</span>
+                    <button class="shuffle" id="shuffle" type="button">Перемешать</button>
+                </div>
+
+                <div class="board" id="board" aria-label="Поле 9 на 6"></div>
+
+                <p class="status" id="status" aria-live="polite"></p>
+            </div>
+        </section>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
