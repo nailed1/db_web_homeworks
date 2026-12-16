@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Список задач</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="page">
+        <main class="workspace">
+            <section class="task-list-panel" aria-label="Список задач">
+                <header class="task-list__header">
+                    <h1 class="task-list__title">Список задач</h1>
+                    <button type="button" class="add-button" id="add-task">
+                        <svg viewBox="0 0 20 20" aria-hidden="true">
+                            <rect x="3" y="3" width="14" height="14" rx="2"/>
+                            <path d="M10 7v6M7 10h6"/>
+                        </svg>
+                        Создать
+                    </button>
+                </header>
+
+                <ul class="task-list" id="task-list"></ul>
+            </section>
+
+            <div class="task-card-column">
+                <aside class="task-card" id="task-card" hidden aria-label="Карточка задачи">
+                    <h2 class="task-card__title">Карточка задачи</h2>
+
+                    <form class="task-card__form" id="task-form">
+                        <div class="task-card__field">
+                            <label class="task-card__label" for="task-title">Задача</label>
+                            <input class="task-card__input" id="task-title" name="title" type="text"
+                                   placeholder="Описание задачи" autocomplete="off" required>
+                        </div>
+
+                        <label class="priority">
+                            <input type="checkbox" id="task-priority" name="priority">
+                            <span class="check-box" aria-hidden="true"></span>
+                            <span class="priority__label">Высокий приоритет</span>
+                            <svg class="priority__icon" viewBox="0 0 20 20" aria-hidden="true">
+                                <path d="M11.5 1.5L4 11.5h4.5L7 18.5l7.5-10H10l1.5-7z"/>
+                            </svg>
+                        </label>
+
+                        <div class="task-card__actions">
+                            <button type="submit" class="button button--primary">Сохранить</button>
+                            <button type="button" class="button button--secondary" id="cancel-task">Отменить</button>
+                        </div>
+                    </form>
+                </aside>
+            </div>
+        </main>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
